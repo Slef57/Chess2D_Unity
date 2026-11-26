@@ -4,7 +4,8 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
 
-    [SerializeField] private bool testMode = true;
+    [SerializeField] 
+    private bool testMode = true;
     
     // 2D array holding the board's logical state
     private Piece[,] board = new Piece[8, 8];
@@ -39,14 +40,6 @@ public class GameManager : MonoBehaviour
             // Test setup for individual piece movement.
             
             SpawnSinglePiece(whiteKnightPrefab, 3, 3);
-            SpawnSinglePiece(blackQueenPrefab, 3, 4);
-            SpawnSinglePiece(blackQueenPrefab, 4, 4);
-            SpawnSinglePiece(blackQueenPrefab, 4, 3);
-            SpawnSinglePiece(blackQueenPrefab, 4, 2);
-            SpawnSinglePiece(blackQueenPrefab, 3, 2);
-            SpawnSinglePiece(blackQueenPrefab, 2, 2);
-            SpawnSinglePiece(blackQueenPrefab, 2, 3);
-            SpawnSinglePiece(blackQueenPrefab, 2, 4);
             
         }
         else
@@ -144,7 +137,7 @@ public class GameManager : MonoBehaviour
         //Debug.Log("Selected Piece is " + activePiece.gameObject.name);
     }
 
-    // Helper: Highlights a a board position.
+    // Helper: Highlights a board position.
     private void HighlightSquare(int x, int y)
     {
         activeHighlights.Add(Instantiate(highlightPrefab, new Vector3(x, y, 0), Quaternion.identity));
@@ -159,5 +152,24 @@ public class GameManager : MonoBehaviour
         }
 
         activeHighlights.Clear();
+    }
+
+
+    //private int i = 0;
+    public void MovePiece(Vector2Int pos)
+    {
+        if (board[pos.x, pos.y] == null)
+        {
+            activePiece.transform.position = new Vector3(pos.x, pos.y, 0);
+
+            board[activePiece.posX, activePiece.posY] = null;
+            board[pos.x, pos.y] = activePiece;
+            
+            activePiece.posX = pos.x;
+            activePiece.posY = pos.y;
+
+            activePiece = null;
+            ClearAllHighlights();
+        }
     }
 }
