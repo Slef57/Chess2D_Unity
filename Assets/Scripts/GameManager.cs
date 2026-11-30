@@ -154,22 +154,62 @@ public class GameManager : MonoBehaviour
         activeHighlights.Clear();
     }
 
-
-    //private int i = 0;
+    
     public void MovePiece(Vector2Int pos)
     {
-        if (board[pos.x, pos.y] == null)
+
+        // 1. Get the piece occupying the destination square
+        Piece target = board[pos.x, pos.y];
+        
+        // 2. Move the active piece to an empty square
+        if (target == null)
         {
+            // 3. Move the piece visually
             activePiece.transform.position = new Vector3(pos.x, pos.y, 0);
 
+            // 4. Update the board array
             board[activePiece.posX, activePiece.posY] = null;
             board[pos.x, pos.y] = activePiece;
             
+            // 5. Update the piece's internal coordinates
             activePiece.posX = pos.x;
             activePiece.posY = pos.y;
 
+            // 6. Mark the pawn as moved
+            if (activePiece is Pawn)
+            {
+                activePiece.hasMoved = true;
+            }
+            
+            // 7. Clear the selection and highlights
             activePiece = null;
             ClearAllHighlights();
+            
+        } else if (target.isWhite != activePiece.isWhite)
+        {
+            // 3. Capture the opposing piece and move the active piece
+            activePiece.transform.position = new Vector3(pos.x, pos.y, 0);
+
+            // 4. Update the board array
+            board[activePiece.posX, activePiece.posY] = null;
+            Destroy(board[pos.x, pos.y].gameObject);
+            board[pos.x, pos.y] = activePiece;
+            
+            // 5. Update the piece's internal coordinates
+            activePiece.posX = pos.x;
+            activePiece.posY = pos.y;
+
+            // 6. Mark the pawn as moved
+            if (activePiece is Pawn)
+            {
+                activePiece.hasMoved = true;
+            }
+            
+            // 7. Clear the selection and highlights
+            activePiece = null;
+            ClearAllHighlights();
+
+            
         }
     }
 }
