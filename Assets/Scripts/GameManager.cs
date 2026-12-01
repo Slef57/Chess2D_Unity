@@ -30,6 +30,8 @@ public class GameManager : MonoBehaviour
     // The piece currently selected by the player
     private Piece activePiece;
 
+    private bool whiteToMove = true;
+
     // All the active highlights
     private List<GameObject> activeHighlights = new List<GameObject>();
 
@@ -40,6 +42,7 @@ public class GameManager : MonoBehaviour
             // Test setup for individual piece movement.
             
             SpawnSinglePiece(whiteKnightPrefab, 3, 3);
+            SpawnSinglePiece(blackQueenPrefab, 5, 3);
             
         }
         else
@@ -115,6 +118,13 @@ public class GameManager : MonoBehaviour
     // Retrieves and highlights all available moves.
     public void SelectPiece(Piece clickedPiece)
     {
+
+        if (clickedPiece.isWhite != whiteToMove)
+        {
+            return;
+        }
+        
+        
         // 1. Clear any existing highlights from a previous selection
         ClearAllHighlights();
 
@@ -154,7 +164,7 @@ public class GameManager : MonoBehaviour
         activeHighlights.Clear();
     }
 
-    
+    // Moves the active piece to a coordinate
     public void MovePiece(Vector2Int pos)
     {
 
@@ -184,7 +194,9 @@ public class GameManager : MonoBehaviour
             // 7. Clear the selection and highlights
             activePiece = null;
             ClearAllHighlights();
-            
+
+            whiteToMove = !whiteToMove;
+
         } else if (target.isWhite != activePiece.isWhite)
         {
             // 3. Capture the opposing piece and move the active piece
@@ -209,6 +221,7 @@ public class GameManager : MonoBehaviour
             activePiece = null;
             ClearAllHighlights();
 
+            whiteToMove = !whiteToMove;
             
         }
     }
